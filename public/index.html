@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.className='js';</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Dive — Strategic Advisory | Unlocking Value. Delivering Results.</title>
+<meta name="description" content="Deep Dive Strategic Advisory partners with leaders to unlock value and deliver results — strategy, operational excellence, performance diagnostics and transaction advisory.">
+<meta name="theme-color" content="#0B1F33">
+<meta property="og:title" content="Deep Dive — Strategic Advisory">
+<meta property="og:description" content="Unlocking Value. Delivering Results.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1F33;          /* Deep Navy      */
+    --midnight:#162B44;      /* Midnight Blue  */
+    --gold:#C8A46A;          /* Antique Gold   */
+    --gold-dark:#b08d4f;
+    --gold-soft:#efe6d4;
+    --sand:#F4F1EA;          /* Warm Sand      */
+    --charcoal:#2E2E2E;      /* Charcoal       */
+    --ink:#0B1F33;
+    --muted:#5d6675;
+    --muted-light:#a9b6c6;
+    --line:#e4ddcf;
+    --line-dark:rgba(200,164,106,.28);
+    --shadow:0 14px 40px -18px rgba(11,31,51,.35);
+    --shadow-lg:0 30px 70px -24px rgba(11,31,51,.5);
+    --radius:6px;
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    color:var(--charcoal);
+    background:#fff;
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,'Times New Roman',serif;color:var(--navy);font-weight:700;line-height:1.15;letter-spacing:.005em}
+  h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:0 0 .4em;font-weight:600}
+  h3{font-size:1.3rem;margin:0 0 .4em;font-weight:600}
+  p{margin:0 0 1em}
+  a{color:var(--gold-dark);text-decoration:none}
+  a:hover{color:var(--navy)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .center{text-align:center}
+
+  /* Gold flanking-rule label (mirrors "— STRATEGIC ADVISORY —") */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:14px;
+    font-family:'Inter';font-size:.74rem;font-weight:600;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--gold-dark);margin-bottom:1.1rem;
+  }
+  .eyebrow::before,.eyebrow::after{content:"";height:1px;width:34px;background:var(--gold)}
+  .eyebrow.left::before{display:none}
+  .lede{font-size:1.18rem;color:var(--muted);max-width:50ch;font-weight:400}
+  .center .lede{margin-left:auto;margin-right:auto}
+
+  /* ===== Logo / monogram ===== */
+  .monogram{position:relative;display:inline-flex;font-family:'Playfair Display';font-weight:700;line-height:1;user-select:none}
+  .monogram .d1{color:var(--navy)}
+  .monogram .d2{color:var(--gold);transform:scaleX(-1);margin-left:-.46em}
+  header.site .monogram .d1{color:#fff}
+
+  .lockup{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .lockup .word{font-family:'Playfair Display';font-weight:600;letter-spacing:.22em;color:var(--navy)}
+  .lockup .sub{
+    display:inline-flex;align-items:center;gap:12px;margin-top:.5em;
+    font-family:'Inter';font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-dark);
+  }
+  .lockup .sub::before,.lockup .sub::after{content:"";height:1px;width:26px;background:var(--gold)}
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-family:'Inter';font-weight:600;font-size:.95rem;letter-spacing:.04em;
+    padding:.95rem 1.9rem;border-radius:var(--radius);
+    cursor:pointer;border:1px solid transparent;transition:.18s ease;
+    text-decoration:none;white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 10px 26px -12px rgba(200,164,106,.85)}
+  .btn-gold:hover{background:var(--gold-dark);color:#fff}
+  .btn-outline{background:transparent;color:var(--gold);border-color:rgba(200,164,106,.6)}
+  .btn-outline:hover{background:rgba(200,164,106,.12);color:var(--gold)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--midnight);color:#fff}
+
+  /* ===== Header / nav ===== */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,31,51,.92);backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:13px;cursor:pointer}
+  .brand .monogram{font-size:34px}
+  .brand .brand-word{display:flex;flex-direction:column;line-height:1.05}
+  .brand .brand-word b{font-family:'Playfair Display';font-weight:600;font-size:1.18rem;letter-spacing:.18em;color:#fff}
+  .brand .brand-word small{font-family:'Inter';font-size:.58rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  nav.links{display:flex;align-items:center;gap:34px}
+  nav.links a{color:#dfe5ee;font-weight:500;font-size:.95rem;letter-spacing:.02em}
+  nav.links a:hover{color:var(--gold)}
+  nav.links .btn{padding:.6rem 1.3rem}
+  nav.links .btn:hover{color:var(--navy)}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--gold);margin:5px 0;transition:.2s}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 85% -10%,#1e3a5a 0%,transparent 55%),
+      linear-gradient(160deg,var(--midnight) 0%,var(--navy) 55%,#07182a 100%);
+  }
+  .hero::before{ /* subtle gold "depth lines" */
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 12% 22%,rgba(200,164,106,.14),transparent 32%),
+      radial-gradient(circle at 92% 82%,rgba(200,164,106,.10),transparent 38%);
+  }
+  .hero .wrap{position:relative;z-index:1;padding:110px 28px 118px;max-width:920px}
+  .hero .eyebrow{color:var(--gold)}
+  .hero .eyebrow::before,.hero .eyebrow::after{background:var(--gold)}
+  .hero h1{color:#fff;font-size:clamp(2.6rem,6vw,4.6rem);font-weight:600;letter-spacing:.01em;max-width:16ch}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .tagline{
+    font-family:'Playfair Display';font-style:italic;font-weight:500;
+    font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--gold-soft);margin-top:.6rem;
+  }
+  .hero .lede{color:#c7d2e0;margin-top:1.4rem;max-width:56ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:2.4rem}
+  .hero-note{margin-top:2rem;color:var(--muted-light);font-size:.9rem;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+  .hero-note::before{content:"";width:30px;height:1px;background:var(--gold)}
+
+  /* ===== Stats ===== */
+  .stats{background:var(--navy);color:#fff;border-top:1px solid var(--line-dark)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
+  .stat{text-align:center;padding:46px 24px;border-right:1px solid rgba(200,164,106,.16)}
+  .stat:last-child{border-right:0}
+  .stat .num{font-family:'Playfair Display';font-weight:700;font-size:2.7rem;color:var(--gold);line-height:1}
+  .stat .lbl{color:#b6c2d2;font-size:.86rem;letter-spacing:.06em;margin-top:.5rem;text-transform:uppercase;font-weight:500}
+
+  /* ===== Sections ===== */
+  section{padding:100px 0}
+  .section-sand{background:var(--sand)}
+  .section-navy{background:linear-gradient(165deg,var(--midnight),var(--navy));color:#fff}
+  .section-navy h2{color:#fff}
+  .section-navy .lede{color:#bcc8d8}
+  .section-head{max-width:680px;margin:0 auto 64px}
+
+  /* ===== Services grid ===== */
+  .grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .card{
+    background:#fff;padding:42px 36px;transition:.2s ease;position:relative;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--gold);transition:width .3s ease}
+  .card:hover{background:#fffdf8}
+  .card:hover::before{width:100%}
+  .card .ico{
+    width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;margin-bottom:22px;
+  }
+  .card .ico svg{width:26px;height:26px;stroke:var(--gold-dark);fill:none;stroke-width:1.5}
+  .card h3{color:var(--navy)}
+  .card p{color:var(--muted);font-size:1rem;margin:0}
+
+  /* ===== Approach / steps ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;counter-reset:step}
+  .step{position:relative}
+  .step .n{
+    font-family:'Playfair Display';font-size:2.4rem;font-weight:700;color:var(--gold);
+    line-height:1;display:block;margin-bottom:14px;
+  }
+  .step .n::after{content:"";display:block;width:40px;height:1px;background:var(--gold);margin-top:16px}
+  .section-navy .step h3{color:#fff}
+  .section-navy .step p{color:#aebccd}
+  .step p{color:var(--muted);font-size:.98rem;margin:0}
+
+  /* ===== Results ===== */
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .result{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:40px 34px;box-shadow:var(--shadow);
+  }
+  .result .big{font-family:'Playfair Display';font-weight:700;font-size:3rem;color:var(--gold-dark);line-height:1}
+  .result h3{margin:.7rem 0 .55rem;font-size:1.12rem}
+  .result p{color:var(--muted);font-size:.97rem;margin:0}
+
+  /* ===== About ===== */
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .about ul{list-style:none;padding:0;margin:1.4rem 0 0}
+  .about li{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;color:var(--muted)}
+  .about li::before{content:"";flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.62rem}
+  .about-card{
+    background:linear-gradient(160deg,var(--midnight),var(--navy));color:#fff;
+    border-radius:var(--radius);padding:50px 44px;box-shadow:var(--shadow-lg);
+    border:1px solid var(--line-dark);position:relative;
+  }
+  .about-card .mark{font-family:'Playfair Display';font-size:4rem;color:var(--gold);line-height:.5;height:.5em;display:block}
+  .about-card .quote{font-family:'Playfair Display';font-size:1.45rem;font-weight:500;line-height:1.5;font-style:italic;color:#efe6d4}
+  .about-card .by{margin-top:26px;display:flex;align-items:center;gap:15px}
+  .about-card .by .avatar{
+    width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;font-family:'Playfair Display';font-weight:700;color:var(--gold);
+  }
+  .about-card .by .who{font-size:.92rem;color:#b6c2d2}
+  .about-card .by .who b{display:block;color:#fff;font-size:1rem;font-weight:600;letter-spacing:.02em}
+
+  /* ===== Testimonials ===== */
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+  .quote-card{background:var(--sand);border:1px solid var(--line);border-radius:var(--radius);padding:40px 36px}
+  .quote-card .stars{color:var(--gold);letter-spacing:4px;margin-bottom:14px;font-size:.9rem}
+  .quote-card p{font-family:'Playfair Display';font-size:1.25rem;font-style:italic;color:var(--navy);line-height:1.5;font-weight:500}
+  .quote-card .who{display:flex;align-items:center;gap:14px;margin-top:20px}
+  .quote-card .who .avatar{width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Playfair Display'}
+  .quote-card .who span{font-size:.9rem;color:var(--muted)}
+  .quote-card .who b{color:var(--navy);display:block;font-weight:600}
+
+  /* ===== Contact ===== */
+  .contact-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+  .contact-copy .eyebrow{color:var(--gold)}
+  .contact-copy .eyebrow::before,.contact-copy .eyebrow::after{background:var(--gold)}
+  .contact-copy h2{color:#fff}
+  .contact-copy p{color:#c2cddb;max-width:42ch}
+  .contact-copy .direct{margin-top:26px;color:#aebccd;font-size:.95rem}
+  .contact-copy .direct a{color:var(--gold)}
+  .contact-form{display:grid;gap:16px;background:rgba(255,255,255,.04);padding:36px;border-radius:var(--radius);border:1px solid var(--line-dark)}
+  .contact-form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .contact-form label{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:block}
+  .contact-form input,.contact-form textarea{
+    width:100%;padding:.85rem .95rem;border-radius:var(--radius);border:1px solid rgba(200,164,106,.25);
+    background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem;
+  }
+  .contact-form input::placeholder,.contact-form textarea::placeholder{color:#8294a8}
+  .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--gold)}
+  .contact-form .btn{width:100%;justify-content:center;margin-top:4px}
+
+  /* ===== Footer ===== */
+  footer.site{background:#07182a;color:#9fb0c4;padding:64px 0 34px;border-top:1px solid var(--line-dark)}
+  footer.site .cols{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-bottom:44px}
+  footer.site .f-brand{max-width:30ch}
+  footer.site .f-brand .monogram{font-size:30px}
+  footer.site .f-brand .monogram .d1{color:#fff}
+  footer.site .f-brand p{margin-top:16px;font-size:.93rem}
+  footer.site h4{color:var(--gold);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px;font-weight:600}
+  footer.site ul{list-style:none;padding:0;margin:0}
+  footer.site li{margin-bottom:10px}
+  footer.site a{color:#9fb0c4}
+  footer.site a:hover{color:var(--gold)}
+  .foot-bottom{border-top:1px solid rgba(200,164,106,.16);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem;letter-spacing:.03em}
+
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ===== Responsive ===== */
+  @media(max-width:900px){
+    .grid-3{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;gap:40px}
+    .results{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat{border-bottom:1px solid rgba(200,164,106,.16)}
+    .about,.contact-inner{grid-template-columns:1fr;gap:40px}
+    .quotes{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    body{font-size:16px}
+    nav.links{
+      position:fixed;inset:76px 0 auto 0;flex-direction:column;background:var(--navy);
+      padding:22px 28px 30px;gap:20px;border-bottom:1px solid var(--line-dark);align-items:stretch;
+      transform:translateY(-140%);transition:transform .25s;
+    }
+    nav.links.open{transform:none}
+    .nav-toggle{display:block}
+    .grid-3,.steps{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .contact-form .row{grid-template-columns:1fr}
+    section{padding:70px 0}
+    .hero .wrap{padding:80px 28px 86px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand" onclick="location.href='#top'">
+      <span class="monogram"><span class="d1">D</span><span class="d2">D</span></span>
+      <span class="brand-word"><b>DEEP DIVE</b><small>Strategic Advisory</small></span>
+    </div>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('navlinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="links" id="navlinks">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#results">Results</a>
+      <a href="#about">About</a>
+      <a class="btn btn-gold" href="#contact">Book a Consultation</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Strategic Advisory</span>
+    <h1>We dive deep so you can decide with <em>conviction</em>.</h1>
+    <div class="tagline">Unlocking Value. Delivering Results.</div>
+    <p class="lede">Deep Dive partners with owners, boards and investors to find the value others miss — then works alongside your team to capture it.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#contact">Book a Consultation</a>
+      <a class="btn btn-outline" href="#services">Explore our work</a>
+    </div>
+    <div class="hero-note">Trusted advisors to founders, private equity &amp; management teams.</div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="num">$3.5B+</div><div class="lbl">Enterprise value advised</div></div>
+    <div class="stat"><div class="num">120+</div><div class="lbl">Engagements delivered</div></div>
+    <div class="stat"><div class="num">22%</div><div class="lbl">Avg. EBITDA uplift</div></div>
+    <div class="stat"><div class="num">90 days</div><div class="lbl">To a clear value roadmap</div></div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Advisory with depth — and a bias for results</h2>
+      <p class="lede">We don't hand you a deck and leave. We diagnose deeply, then work shoulder-to-shoulder until the value is on the page and in the bank.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l3-4 4 3 5-7"/></svg></div>
+        <h3>Strategy &amp; Value Creation</h3>
+        <p>Where to play and how to win. We pressure-test the strategy, size the prize, and build a value-creation plan owners and boards can act on.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-2.82 1.17V21a2 2 0 11-4 0v-.09A1.65 1.65 0 007 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 14a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 7a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9z"/></svg></div>
+        <h3>Operational Excellence</h3>
+        <p>Margin, throughput and cost. We find the operating leverage hiding in your business and install the disciplines that protect it.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Financial &amp; Performance Diagnostics</h3>
+        <p>A rigorous look at the numbers — unit economics, cash, working capital and KPIs — so leadership sees reality clearly and early.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3H4v5M15 3h5v5M9 21H4v-5M15 21h5v-5"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Transaction Advisory</h3>
+        <p>Buy-side and sell-side diligence, value-creation theses and 100-day plans — clarity and conviction before and after the deal closes.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg></div>
+        <h3>Transformation &amp; Execution</h3>
+        <p>Strategy is nothing without delivery. We stand up the rhythm, scorecards and accountability that turn the plan into results.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/></svg></div>
+        <h3>Fractional Leadership</h3>
+        <p>Senior advisory in the seat — CFO, COO or strategy — part-time, hands-on, and focused on building the bench that outlasts us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH ============ -->
+<section id="approach" class="section-navy">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">How we work</span>
+      <h2>The deep dive — then a plan you can run</h2>
+      <p class="lede">We earn conviction before we make recommendations. Every engagement starts below the surface.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01</span><h3>Dive</h3><p>We immerse in your business, data and market until we understand it as well as you do.</p></div>
+      <div class="step reveal"><span class="n">02</span><h3>Diagnose</h3><p>A clear, ranked view of where value is trapped — and what it's worth to release it.</p></div>
+      <div class="step reveal"><span class="n">03</span><h3>Design</h3><p>A pragmatic value-creation plan, sequenced by impact and built with your team, not for them.</p></div>
+      <div class="step reveal"><span class="n">04</span><h3>Deliver</h3><p>We stay through execution — coaching the rhythm until the results are durable and self-sustaining.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results" class="section-sand">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Proof, not promises</span>
+      <h2>Value, made tangible</h2>
+      <p class="lede">Representative outcomes from recent engagements. Client names shared under NDA on request.</p>
+    </div>
+    <div class="results">
+      <div class="result reveal">
+        <div class="big">+$48M</div>
+        <h3>Enterprise value created</h3>
+        <p>A pricing and mix reset lifted EBITDA 6 points at a mid-market manufacturer ahead of a successful exit.</p>
+      </div>
+      <div class="result reveal">
+        <div class="big">−24 days</div>
+        <h3>Cash conversion improved</h3>
+        <p>Tighter billing and working-capital discipline freed eight figures of liquidity to fund growth without new debt.</p>
+      </div>
+      <div class="result reveal">
+        <div class="big">3.1x</div>
+        <h3>Sponsor return on the thesis</h3>
+        <p>A buy-side deep dive de-risked the deal and seeded the 100-day plan that delivered the underwriting case — and then some.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="eyebrow left">Who we are</span>
+      <h2>Operators and advisors who've sat in your chair</h2>
+      <p>Deep Dive was built by people who have led companies, closed deals and carried a P&amp;L — not just studied them. We bring institutional rigor with an owner's instinct, and we measure ourselves by the value we leave behind, not the hours we bill.</p>
+      <ul>
+        <li>Decades of combined operating, finance and transaction leadership</li>
+        <li>Senior team only — the people who win the work do the work</li>
+        <li>Fixed-scope engagements, so value and cost are always clear</li>
+        <li>Aligned to outcomes — we stay until the results stick</li>
+      </ul>
+    </div>
+    <div class="about-card reveal">
+      <span class="mark">&ldquo;</span>
+      <div class="quote">We don't hand you a report and walk away. We stay until unlocking value is simply how the business runs.</div>
+      <div class="by">
+        <div class="avatar"><span class="monogram" style="font-size:18px"><span class="d1" style="color:var(--gold)">D</span><span class="d2">D</span></span></div>
+        <div class="who"><b>The Deep Dive Team</b>Strategic Advisory</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" class="section-sand">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">In their words</span>
+      <h2>Leaders who stopped guessing</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>They found value our own team had walked past for years — and then helped us actually capture it.</p>
+        <div class="who"><div class="avatar">RM</div><span><b>R. Marchetti</b>CEO, Industrial Services</span></div>
+      </div>
+      <div class="quote-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>The most rigorous diligence partner we've worked with. Their deep dive shaped the entire investment thesis.</p>
+        <div class="who"><div class="avatar">JT</div><span><b>J. Thornton</b>Partner, Private Equity</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section-navy">
+  <div class="wrap contact-inner">
+    <div class="contact-copy reveal">
+      <span class="eyebrow left">Let's talk</span>
+      <h2>Book a confidential consultation</h2>
+      <p>Tell us where the value is trapped — strategy, operations, cash or a pending deal. We'll come back with two or three things worth pursuing first.</p>
+      <div class="direct">Prefer email? <a href="mailto:hello@deepdive.advisory">hello@deepdive.advisory</a></div>
+    </div>
+    <form class="contact-form reveal" id="contactForm" onsubmit="return sendInquiry(event)">
+      <div class="row">
+        <div><label for="name">Name</label><input id="name" name="name" placeholder="Your name" required></div>
+        <div><label for="company">Company</label><input id="company" name="company" placeholder="Company" required></div>
+      </div>
+      <div class="row">
+        <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="you@company.com" required></div>
+        <div><label for="role">Role</label><input id="role" name="role" placeholder="e.g. CEO, Partner"></div>
+      </div>
+      <div><label for="message">What would you like to dive into?</label><textarea id="message" name="message" rows="3" placeholder="Strategy, margin, cash, a transaction…"></textarea></div>
+      <button class="btn btn-gold" type="submit">Request a consultation</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div class="f-brand">
+        <span class="monogram"><span class="d1">D</span><span class="d2">D</span></span>
+        <p>Deep Dive Strategic Advisory — unlocking value and delivering results for owners, boards and investors.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Strategy &amp; Value Creation</a></li>
+          <li><a href="#services">Operational Excellence</a></li>
+          <li><a href="#services">Transaction Advisory</a></li>
+          <li><a href="#services">Transformation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:hello@deepdive.advisory">hello@deepdive.advisory</a></li>
+          <li><a href="#contact">Book a consultation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Deep Dive Strategic Advisory. All rights reserved.</span>
+      <span>Unlocking Value. Delivering Results.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('#navlinks a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open'));
+  });
+
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Contact form → opens the visitor's mail client with a prefilled message.
+  function sendInquiry(ev){
+    ev.preventDefault();
+    const f=ev.target;
+    const v=id=>(f[id]?f[id].value:'').trim();
+    const body=
+      'Name: '+v('name')+'\r\n'+
+      'Company: '+v('company')+'\r\n'+
+      'Email: '+v('email')+'\r\n'+
+      'Role: '+v('role')+'\r\n\r\n'+
+      v('message');
+    window.location.href='mailto:hello@deepdive.advisory'
+      +'?subject='+encodeURIComponent('Consultation request — '+(v('company')||v('name')))
+      +'&body='+encodeURIComponent(body);
+    return false;
+  }
+</script>
+</body>
+</html>
